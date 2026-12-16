@@ -1,4 +1,5 @@
 package main
+
 import (
 	"REDIS/internal/store"
 	"fmt"
@@ -7,7 +8,7 @@ import (
 
 func main() {
 
-	db := store.New()
+	db := store.New(5)
 	var wg sync.WaitGroup
 
 	wg.Add(2)
