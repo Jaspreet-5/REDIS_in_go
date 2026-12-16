@@ -1,21 +1,27 @@
 package store
 
 import (
+	"errors"
 	"sync"
 )
+
+var KeyDoesNotExists error = errors.New("Key does not exists")
 
 type Store struct {
 	mu   sync.RWMutex
 	data map[string]string
 }
 
-func (s *Store) Get(key string) (string, bool) {
+func (s *Store) Get(key string) (string, error) {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 
 	value, exists := s.data[key]
 
-	return value, exists
+	if !exists {
+		return "", KeyDoesNotExists
+	}
+	return value, nil
 }
 
 func (s *Store) Set(key, value string) (string, bool) {

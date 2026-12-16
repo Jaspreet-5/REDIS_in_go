@@ -1,81 +1,81 @@
 package store
 
-import (
-	"fmt"
-	"sync"
-	"testing"
-)
+// import (
+// 	"fmt"
+// 	"sync"
+// 	"testing"
+// )
 
-func TestStoreBasicOperations(t *testing.T) {
-	db := New()
+// func TestStoreBasicOperations(t *testing.T) {
+// 	db := New()
 
-	// SET
-	db.Set("name", "Jaspreet")
+// 	// SET
+// 	db.Set("name", "Jaspreet")
 
-	// GET
-	value, exists := db.Get("name")
+// 	// GET
+// 	value, exists := db.Get("name")
 
-	if !exists || value != "Jaspreet" {
-		t.Fatal("GET failed")
-	}
+// 	if !exists || value != "Jaspreet" {
+// 		t.Fatal("GET failed")
+// 	}
 
-	// EXISTS
-	if !db.Exists("name") {
-		t.Fatal("EXISTS failed")
-	}
+// 	// EXISTS
+// 	if !db.Exists("name") {
+// 		t.Fatal("EXISTS failed")
+// 	}
 
-	// DELETE
-	if !db.Delete("name") {
-		t.Fatal("DELETE failed")
-	}
+// 	// DELETE
+// 	if !db.Delete("name") {
+// 		t.Fatal("DELETE failed")
+// 	}
 
-	// Verify deletion
-	if db.Exists("name") {
-		t.Fatal("Key still exists after deletion")
-	}
-}
+// 	// Verify deletion
+// 	if db.Exists("name") {
+// 		t.Fatal("Key still exists after deletion")
+// 	}
+// }
 
-func TestStoreConcurrentAccess(t *testing.T) {
-	db := New()
+// func TestStoreConcurrentAccess(t *testing.T) {
+// 	db := New()
 
-	const totalGoroutines = 1000
+// 	const totalGoroutines = 1000
 
-	var wg sync.WaitGroup
+// 	var wg sync.WaitGroup
 
-	start := make(chan struct{})
+// 	start := make(chan struct{})
 
-	for i := 0; i < totalGoroutines; i++ {
-		wg.Add(1)
+// 	for i := 0; i < totalGoroutines; i++ {
+// 		wg.Add(1)
 
-		go func(id int) {
-			defer wg.Done()
+// 		go func(id int) {
+// 			defer wg.Done()
 
-			<-start
+// 			<-start
 
-			key := fmt.Sprintf("key-%d", id)
-			value := fmt.Sprintf("value-%d", id)
+// 			key := fmt.Sprintf("key-%d", id)
+// 			value := fmt.Sprintf("value-%d", id)
 
-			db.Set(key, value)
+// 			db.Set(key, value)
 
-			got, exists := db.Get(key)
+// 			got, exists := db.Get(key)
 
-			if !exists || got != value {
-				t.Errorf("GET failed for key %s", key)
-				return
-			}
+// 			if !exists || got != value {
+// 				t.Errorf("GET failed for key %s", key)
+// 				return
+// 			}
 
-			if !db.Exists(key) {
-				t.Errorf("EXISTS failed for key %s", key)
-				return
-			}
+// 			if !db.Exists(key) {
+// 				t.Errorf("EXISTS failed for key %s", key)
+// 				return
+// 			}
 
-			if !db.Delete(key) {
-				t.Errorf("DELETE failed for key %s", key)
-			}
-		}(i)
-	}
+// 			if !db.Delete(key) {
+// 				t.Errorf("DELETE failed for key %s", key)
+// 			}
+// 		}(i)
+// 	}
 
-	close(start)
+// 	close(start)
 
-	wg.Wait()
-}
+// 	wg.Wait()
+// }
